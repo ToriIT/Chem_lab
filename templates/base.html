@@ -5,9 +5,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Химическая лаборатория{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'styles.css' %}?v=2" />
+    <link rel="stylesheet" href="{% static 'styles.css' %}?v=3" />
   </head>
   <body>
+    <div id="preloader">
+      <div class="preloader-spinner"></div>
+      <p>Загрузка...</p>
+    </div>
     <!-- Навигационная панель -->
     <nav>
       <div class="logo">⚗️ Виртуальная лаборатория</div>
@@ -26,6 +30,15 @@
 
     <!-- Подключение скриптов -->
     <script src="{% static 'scripts.js' %}?v=2"></script>
+    <script>
+      window.addEventListener('load', () => {
+        const pre = document.getElementById('preloader');
+        if (pre) {
+          pre.classList.add('hidden');
+          setTimeout(() => pre.remove(), 400);
+        }
+      });
+    </script>
   
   </body>
 </html>

@@ -319,11 +319,13 @@ window.showElementInfo = function (symbol) {
         title.textContent = element.name + " (" + symbol + ")";
         details.textContent = element.details;
 
-        // Показываем картинку, если она есть
         if (element.image) {
+            image.style.display = "block";
+            image.style.opacity = "0.3";
+            image.onload = () => { image.style.opacity = "1"; };
+            image.onerror = () => { image.style.display = "none"; };
             image.src = element.image;
             image.alt = element.name;
-            image.style.display = "block";
         } else {
             image.style.display = "none";
         }
